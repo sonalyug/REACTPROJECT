@@ -1,0 +1,51 @@
+.filter-container {
+  width: 400px;
+  margin: 30px auto;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: #f7f9fc;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h2 {
+  text-align: center;
+  color: #2c3e50;
+}
+
+.checkbox-group {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20px;
+}
+
+.checkbox-group label {
+  font-weight: 600;
+  color: #34495e;
+  cursor: pointer;
+}
+
+.user-list {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.user-item {
+  background-color: #2980b9;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.user-type {
+  font-style: italic;
+  background-color: #3498db;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 14px;
+}

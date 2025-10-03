@@ -1,0 +1,44 @@
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+import "./App.css";
+
+function App() {
+  const [quote, setQuote] = useState("Loading...");
+  const [author, setAuthor] = useState("");
+
+  const fetchQuote = async () => {
+    try {
+      const response = await axios.get("https://quotes15.p.rapidapi.com/quotes/random/", {
+        headers: {
+          "X-RapidAPI-Key": "c0a5d299camsh8fdea5f767fda81p1fc780jsna20413c5f85b",
+          "X-RapidAPI-Host": "quotes15.p.rapidapi.com"
+        }
+      });
+      setQuote(response.data.content || response.data.quote || "No quote found.");
+      setAuthor(response.data.originator.name || "Unknown");
+    } catch (error) {
+      console.error("API error:", error);
+      setQuote("Failed to fetch quote. Please try again.");
+      setAuthor("");
+    }
+  };
+
+  React.useEffect(() => {
+    fetchQuote();
+  }, []);
+
+  return (
+    <div className="app">
+      <div className="quote-box">
+        <h2>Random Quote Generator</h2>
+        <p className="quote">"{quote}"</p>
+        <p className="author">- {author}</p>
+        <button className="new-quote-btn" onClick={fetchQuote}>
+          New Quote
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export default App;
